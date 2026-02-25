@@ -85,8 +85,8 @@ Success response:
 ```json
 {
   "success": true,
-  "s3Key": "mom/2026-02-25/client-checkin-mom-<uuid>.docx",
-  "url": "https://<bucket>.s3.<region>.amazonaws.com/mom/2026-02-25/client-checkin-mom-<uuid>.docx"
+  "s3Key": "documents/goteam/mom/2026-02-25/client-checkin-mom-<uuid>.docx",
+  "url": "https://<bucket>.s3.<region>.amazonaws.com/documents/goteam/mom/2026-02-25/client-checkin-mom-<uuid>.docx"
 }
 ```
 

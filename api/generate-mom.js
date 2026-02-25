@@ -41,7 +41,7 @@ function buildS3Key(fileNamePrefix) {
     .trim()
     .replace(/[^a-zA-Z0-9-_]/g, "-")
     .replace(/-+/g, "-");
-  return `mom/${dateFolder}/${safePrefix}-${randomUUID()}.docx`;
+  return `documents/goteam/mom/${dateFolder}/${safePrefix}-${randomUUID()}.docx`;
 }
 
 export default async function handler(req, res) {
