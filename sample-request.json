@@ -1,0 +1,59 @@
+{
+  "fileNamePrefix": "client-checkin-mom",
+  "templateData": {
+    "purpose": "Weekly Client Check-in",
+    "date": "2026-02-25",
+    "place": "Google Meet",
+    "start": "9:00 AM",
+    "end": "10:00 AM",
+    "facilitator": "Ervin Pelonio",
+    "attendees": [
+      {
+        "name": "Ervin Pelonio",
+        "company": "GoTeam",
+        "emailAddress": "ervin@goteam.com"
+      },
+      {
+        "name": "Jane Dela Cruz",
+        "company": "Acme Corp",
+        "emailAddress": "jane@acme.com"
+      }
+    ],
+    "agenda": [
+      {
+        "count": "1",
+        "topic": "Project health status and blockers",
+        "owner": "Ervin"
+      },
+      {
+        "count": "2",
+        "topic": "Release plan for March milestone",
+        "owner": "Jane"
+      }
+    ],
+    "discussions": [
+      {
+        "count": "1",
+        "topic": "Need earlier QA handoff for regression testing"
+      },
+      {
+        "count": "2",
+        "topic": "Align SLA for incident response communication"
+      }
+    ],
+    "actionItems": [
+      {
+        "count": "1",
+        "action": "Finalize API payload schema for table-based generation",
+        "owner": "Ervin",
+        "dueDate": "2026-03-01"
+      },
+      {
+        "count": "2",
+        "action": "Validate generated minutes with operations team",
+        "owner": "Jane",
+        "dueDate": "2026-03-03"
+      }
+    ]
+  }
+}

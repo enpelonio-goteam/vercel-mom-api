@@ -1,0 +1,6 @@
+Put your Word template file in this folder with exactly this name:
+
+Client Check-In Call MoM for Automation.docx
+
+The API endpoint reads this file path at runtime:
+templates/Client Check-In Call MoM for Automation.docx
