@@ -35,6 +35,20 @@ function parseBody(req) {
   return req.body;
 }
 
+function sanitizeTemplateData(value) {
+  if (value === null || value === undefined) return "";
+  if (Array.isArray(value)) return value.map(sanitizeTemplateData);
+  if (typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, nestedValue]) => [
+        key,
+        sanitizeTemplateData(nestedValue),
+      ])
+    );
+  }
+  return value;
+}
+
 function buildS3Key(fileNamePrefix) {
   const dateFolder = new Date().toISOString().slice(0, 10);
   const safePrefix = String(fileNamePrefix || "client-checkin-mom")
@@ -57,14 +71,15 @@ export default async function handler(req, res) {
     const S3_BUCKET_NAME = getRequiredEnv("S3_BUCKET_NAME");
 
     const body = parseBody(req);
-    const templateData = body.templateData;
+    const rawTemplateData = body.templateData ?? {};
     const fileNamePrefix = body.fileNamePrefix ?? "client-checkin-mom";
 
-    if (!templateData || typeof templateData !== "object") {
+    if (typeof rawTemplateData !== "object" || Array.isArray(rawTemplateData)) {
       return res.status(400).json({
         error: "Invalid request body. 'templateData' object is required.",
       });
     }
+    const templateData = sanitizeTemplateData(rawTemplateData);
 
     const { preferred, fallback } = getTemplatePath();
     let templateBuffer;
@@ -78,6 +93,9 @@ export default async function handler(req, res) {
     const doc = new Docxtemplater(zip, {
       paragraphLoop: true,
       linebreaks: true,
+      nullGetter() {
+        return "";
+      },
     });
 
     try {
