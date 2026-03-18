@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vercel dev",
-    "check:render": "node scripts/local-render-check.mjs"
+    "check:render": "node scripts/local-render-check.mjs",
+    "test:local": "node scripts/local-test.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.893.0",

@@ -4,3 +4,22 @@ Client Check-In Call MoM for Automation.docx
 
 The API endpoint reads this file path at runtime:
 templates/Client Check-In Call MoM for Automation.docx
+
+--- Placeholders (JSON keys must match Word tags exactly) ---
+
+Scalars:
+  {purpose} {date} {place} {start} {end} {facilitator}
+
+Next Meeting (as in your template):
+  {next_date}   Date
+  {next_time}   Time (e.g. one string: "9:00 AM – 10:00 AM")
+  {next_loc}    Location
+  {next_objective}  Objective — add this tag in Word next to Objective if you want it filled from the API
+
+Loops (table rows):
+  {#attendees} ... {name} {company} {emailAddress} ... {/attendees}
+  {#agenda} ... {count} {topic} {owner} ... {/agenda}
+  {#discussions} ... {count} {topic} ... {/discussions}
+  {#actionItems} ... {count} {action} {owner} {dueDate} ... {/actionItems}
+
+Tip: Keep each placeholder in a single Word run (avoid Word splitting tags).

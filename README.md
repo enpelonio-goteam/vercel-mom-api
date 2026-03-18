@@ -25,15 +25,24 @@ You can copy `.env.example` and fill in values for local testing.
 2. Install dependencies:
    - `npm install`
 
-## Local Render Check (No S3)
+## Local testing (no Vercel, no S3)
 
-This verifies template rendering only:
+From the `vercel-mom-api` folder:
+
+1. Put `Client Check-In Call MoM for Automation.docx` in `templates/`, **or** keep it in the parent project folder (fallback path).
+2. Edit `sample-request.json` as needed.
+3. Run:
+
+```bash
+npm install
+npm run test:local
+```
+
+`test:local` renders `sample-request.json` into `output/local-check-output.docx` and checks that key fields (purpose, facilitator, next meeting, etc.) appear in the document.
+
+Simpler render-only (no assertions):
 
 - `npm run check:render`
-
-Output file:
-
-- `output/local-check-output.docx`
 
 ## Run Locally as API
 
@@ -52,10 +61,15 @@ See `sample-request.json` for a full payload. Shape:
   "fileNamePrefix": "client-checkin-mom",
   "templateData": {
     "purpose": "Weekly Client Check-in",
-    "date": "2026-02-25",
+    "date": "25 February, 2026",
     "place": "Google Meet",
     "start": "9:00 AM",
     "end": "10:00 AM",
+    "facilitator": "Ervin Pelonio",
+    "next_date": "4 March, 2026",
+    "next_time": "9:00 AM – 10:00 AM",
+    "next_loc": "Google Meet",
+    "next_objective": "Review action items and March release readiness",
     "attendees": [
       { "name": "Ervin", "company": "GoTeam", "emailAddress": "ervin@goteam.com" }
     ],
@@ -66,11 +80,13 @@ See `sample-request.json` for a full payload. Shape:
       { "count": "1", "topic": "Decision notes" }
     ],
     "actionItems": [
-      { "count": "1", "action": "Finalize report", "owner": "Ervin", "dueDate": "2026-03-01" }
+      { "count": "1", "action": "Finalize report", "owner": "Ervin", "dueDate": "1 March, 2026" }
     ]
   }
 }
 ```
+
+**Next meeting:** use `next_date`, `next_time`, `next_loc`, and optionally `next_objective` (Word: `{next_date}`, `{next_time}`, `{next_loc}`, `{next_objective}`). Keys must match your template tags exactly. Extra JSON keys are ignored if the tag is not in the doc; missing values for tags that exist will cause render errors.
 
 ## cURL Example
 

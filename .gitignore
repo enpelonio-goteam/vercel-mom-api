@@ -1,1 +1,5 @@
-/.env.example
+node_modules/
+output/
+.env
+.env.local
+.env.*.local

@@ -2,11 +2,15 @@
   "fileNamePrefix": "client-checkin-mom",
   "templateData": {
     "purpose": "Weekly Client Check-in",
-    "date": "2026-02-25",
+    "date": "25 February, 2026",
     "place": "Google Meet",
     "start": "9:00 AM",
     "end": "10:00 AM",
     "facilitator": "Ervin Pelonio",
+    "next_date": "4 March, 2026",
+    "next_time": "9:00 AM – 10:00 AM",
+    "next_loc": "Google Meet",
+    "next_objective": "Review action items and March release readiness",
     "attendees": [
       {
         "name": "Ervin Pelonio",
@@ -46,13 +50,13 @@
         "count": "1",
         "action": "Finalize API payload schema for table-based generation",
         "owner": "Ervin",
-        "dueDate": "2026-03-01"
+        "dueDate": "1 March, 2026"
       },
       {
         "count": "2",
         "action": "Validate generated minutes with operations team",
         "owner": "Jane",
-        "dueDate": "2026-03-03"
+        "dueDate": "3 March, 2026"
       }
     ]
   }
